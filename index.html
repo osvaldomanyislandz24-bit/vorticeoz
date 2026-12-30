@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vortice Oz</title><!-- com.osvaldomany.vorticeoz -->
+<style>
+body{margin:0;background:#07070d;color:#fff;font-family:Arial,sans-serif}
+header{position:sticky;top:0;background:#07070df2;padding:16px;text-align:center;z-index:2}
+h1{margin:0;font-size:30px}.sub{color:#b9a7ff;font-size:14px;margin-top:4px}
+.cats{display:flex;gap:8px;justify-content:center;margin-top:12px}
+button{border:0;border-radius:999px;padding:10px 14px;font-weight:bold}
+.cats button{background:#1d1d2e;color:#fff}.cats .on{background:#7c3aed}
+main{max-width:520px;margin:auto;padding:14px}
+.card{border-radius:22px;padding:34px 24px;margin-bottom:14px;min-height:300px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.q{font-size:30px;line-height:1.25;font-weight:bold}
+.cat{opacity:.85;font-size:13px;letter-spacing:2px;margin-bottom:18px}
+.oz{margin-top:24px;font-size:13px;opacity:.85}
+.actions{display:flex;gap:8px;margin-bottom:22px}
+.actions button{flex:1;background:#1d1d2e;color:#fff}.actions .liked{background:#e11d48}
+.box{background:#151525;border:1px solid #7c3aed;border-radius:20px;padding:20px;text-align:center;margin:24px 0}
+.box a{background:#22c55e;color:#fff;text-decoration:none;padding:12px 18px;border-radius:999px;display:inline-block;font-weight:bold}
+footer{text-align:center;color:#aaa;padding:10px 10px 90px;font-size:14px}
+</style></head><body>
+<header><h1>&#128300; V&#243;rtice Oz</h1>
+<div class="sub">by <b>Savage Oz</b> &#8226; Quotes, Motiva&#231;&#227;o &amp; Riso</div>
+<div class="cats"><button class="on" onclick="filter('Todas',this)">Todas</button>
+<button onclick="filter('Motivacao',this)">Motiva&#231;&#227;o</button>
+<button onclick="filter('Riso',this)">Riso</button></div></header>
+<main id="feed"></main>
+<footer>Criado por <b>Osvaldo Many</b><br>V&#243;rtice Oz &#8226; com.osvaldomany.vorticeoz</footer>
+<script>
+const M="Motiva\u00e7\u00e3o";
+const quotes=[
+["Motivacao","Quem quer d\u00e1 um jeito. Quem n\u00e3o quer arruma desculpa.","linear-gradient(135deg,#7c3aed,#db2777)"],
+["Motivacao","Cair faz parte. Levantar \u00e9 escolha.","linear-gradient(135deg,#0f766e,#2563eb)"],
+["Motivacao","N\u00e3o conte os dias. Fa\u00e7a os dias contarem.","linear-gradient(135deg,#b45309,#dc2626)"],
+["Motivacao","O sil\u00eancio tamb\u00e9m responde.","linear-gradient(135deg,#111827,#6d28d9)"],
+["Motivacao","Foco no que importa. O resto \u00e9 barulho.","linear-gradient(135deg,#065f46,#84cc16)"],
+["Motivacao","A tua hora n\u00e3o atrasa. Ela prepara-te.","linear-gradient(135deg,#1e3a8a,#06b6d4)"],
+["Riso","Estou em forma. A forma \u00e9 redonda.","linear-gradient(135deg,#f59e0b,#ef4444)"],
+["Riso","Dinheiro n\u00e3o traz felicidade, mas paga o churrasco.","linear-gradient(135deg,#16a34a,#eab308)"],
+["Riso","Acordei motivado. Depois lembrei que era segunda.","linear-gradient(135deg,#2563eb,#9333ea)"],
+["Riso","N\u00e3o sou pregui\u00e7oso. Estou em modo economia de energia.","linear-gradient(135deg,#db2777,#f97316)"],
+["Riso","Se a vida te der lim\u00f5es, pede sal e faz festa.","linear-gradient(135deg,#65a30d,#facc15)"],
+["Riso","Meu plano era ficar rico. Faltou s\u00f3 o plano.","linear-gradient(135deg,#7c2d12,#dc2626)"]];
+let likes=JSON.parse(localStorage.getItem("ozlikes")||"{}");
+let current="Todas";
+function render(cat){current=cat||current;
+document.getElementById("feed").innerHTML=quotes.map((x,i)=>current=="Todas"||x[0]==current?
+'<div class="card" style="background:'+x[2]+'"><div class="cat">'+(x[0]=="Riso"?"RISO":M.toUpperCase())+'</div><div class="q">&quot;'+x[1]+'&quot;</div><div class="oz">savage oz</div></div>'+
+'<div class="actions"><button class="'+(likes[i]?"liked":"")+'" onclick="like('+i+')">&#10084; '+(likes[i]?1:0)+'</button>'+
+'<button onclick="downloadQuote('+i+')">Baixar</button><button onclick="shareQuote('+i+')">Partilhar</button></div>':"").join("")+
+'<div class="box"><h3>V&#243;rtice Oz Premium</h3><p>Quotes exclusivas e quote personalizada com teu nome.</p><a href="https://wa.me/?text=Quero%20o%20Vortice%20Oz%20Premium" target="_blank">Pedir no WhatsApp</a></div>'+
+'<div class="box"><h3>Instalar como app</h3><p>No Chrome toca nos 3 pontinhos e escolhe <b>Adicionar ao ecr&#227; inicial</b>.</p></div>';}
+function filter(cat,btn){document.querySelectorAll(".cats button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");render(cat)}
+function like(i){likes[i]=!likes[i];localStorage.setItem("ozlikes",JSON.stringify(likes));render()}
+function downloadQuote(i){let c=document.createElement("canvas");c.width=1080;c.height=1350;let x=c.getContext("2d");
+let g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,"#7c3aed");g.addColorStop(1,"#db2777");x.fillStyle=g;x.fillRect(0,0,1080,1350);
+x.fillStyle="#fff";x.textAlign="center";x.font="bold 64px Arial";
+let words=quotes[i][1].split(" "),lines=[],line="";
+words.forEach(w=>{if((line+" "+w).length>24){lines.push(line);line=w}else line+=" "+w});lines.push(line);
+lines.forEach((l,n)=>x.fillText(l.trim(),540,560+n*82));x.font="34px Arial";x.fillText("savage oz",540,1240);
+let a=document.createElement("a");a.download="vortice-oz.png";a.href=c.toDataURL();a.click()}
+async function shareQuote(i){let t='"'+quotes[i][1]+'" - Vortice Oz by Savage Oz\nhttps://vorticeoz.tiiny.site';
+if(navigator.share)await navigator.share({title:"Vortice Oz",text:t});else{await navigator.clipboard.writeText(t);alert("Quote copiada!")}}
+render();
+</script></body></html>

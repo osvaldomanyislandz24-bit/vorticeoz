@@ -53,7 +53,8 @@ const F3=["quem sabe esperar.","quem ouve o coracao.","o que os olhos nao veem."
 let n=0;
 for(const a of M1)for(const b of M2)for(const c of M3)quotes.push(["Motivacao",a+" "+b+", "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/540/810) center/cover"]);
 for(const a of R1)for(const b of R2)for(const c of R3)quotes.push(["Riso",a+" "+b+", "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/540/810) center/cover"]);
-for(const a of F1)for(const b of F2)for(const c of F3)quotes.push(["Reflexao",a+" "+b+" "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/540/810) center/cover"]);
+for(const a of F1)for(const b of F2)for(const c of F3)quotes.push(["Reflexao",a+" "+b+" "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/540/810) center/cover"]);const _f=Array.prototype.filter;
+Array.prototype.filter=function(cb){const r=_f.call(this,cb);return this===quotes&&r.length>60?r.sort(()=>Math.random()-.5).slice(0,60):r;};
 let likes=JSON.parse(localStorage.getItem("ozlikes")||"{}");
 let current="Todas";
 function render(cat){current=cat||current;

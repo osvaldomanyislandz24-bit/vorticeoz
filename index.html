@@ -41,7 +41,19 @@ const quotes=[
 ["Riso","Acordei motivado. Depois lembrei que era segunda.","linear-gradient(135deg,#2563eb,#9333ea)"],
 ["Riso","N\u00e3o sou pregui\u00e7oso. Estou em modo economia de energia.","linear-gradient(135deg,#db2777,#f97316)"],
 ["Riso","Se a vida te der lim\u00f5es, pede sal e faz festa.","linear-gradient(135deg,#65a30d,#facc15)"],
-["Riso","Meu plano era ficar rico. Faltou s\u00f3 o plano.","linear-gradient(135deg,#7c2d12,#dc2626)"]];
+["Riso","Meu plano era ficar rico. Faltou s\u00f3 o plano.","linear-gradient(135deg,#7c2d12,#dc2626)"]];const M1=["Acredita","Levanta","Continua","Insiste","Luta","Sonha","Trabalha","Foca","Persiste","Avanca","Comeca","Tenta outra vez","Nao desistas","Confia","Esforca-te","Mexe-te","Aprende","Cresce","Vence","Brilha"];
+const M2=["mesmo cansado","mesmo com medo","mesmo devagar","todos os dias","sem desculpas","com fe","com coragem","em silencio","passo a passo","sem olhar para tras","com disciplina","com paciencia","apesar das quedas","apesar das duvidas","com o coracao"];
+const M3=["o teu dia vai chegar.","o sucesso comeca assim.","ninguem vence parado.","a vitoria e de quem fica.","o futuro agradece.","a tua historia muda.","o impossivel recua.","a forca nasce ai.","o sonho ganha vida.","tu consegues."];
+const R1=["Estou em dieta","O meu bolso","A minha cama","O despertador","A segunda-feira","O meu cabelo","A balanca","O wifi","A fome","O sono","O meu chefe","A fila do banco","O chapa","A chuva","O meu telefone"];
+const R2=["fala comigo","olha para mim","chama por mim","persegue-me","nao me larga","faz-me rir","testa a minha paciencia","ganha sempre","chega sem avisar","manda em mim"];
+const R3=["e eu finjo que nao ouvi.","e eu ja perdi.","e o riso e gratis.","mas a vida continua.","e eu sigo bonito.","sem pedir licenca.","e ninguem avisa.","mas eu sobrevivo.","com estilo.","todos os dias."];
+const F1=["A vida","O tempo","O silencio","A paciencia","A verdade","O amor","A fe","A dor","A esperanca","A gratidao"];
+const F2=["ensina","mostra","revela","cura","fortalece","ilumina","transforma","acalma","guia","renova"];
+const F3=["quem sabe esperar.","quem ouve o coracao.","o que os olhos nao veem.","cada passo do caminho.","a alma cansada.","os dias dificeis.","quem nao desiste.","o sentido de tudo.","a nossa historia.","o amanha."];
+let n=0;
+for(const a of M1)for(const b of M2)for(const c of M3)quotes.push(["Motivacao",a+" "+b+", "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/800/1200) center/cover"]);
+for(const a of R1)for(const b of R2)for(const c of R3)quotes.push(["Riso",a+" "+b+", "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/800/1200) center/cover"]);
+for(const a of F1)for(const b of F2)for(const c of F3)quotes.push(["Reflexao",a+" "+b+" "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/800/1200) center/cover"]);
 let likes=JSON.parse(localStorage.getItem("ozlikes")||"{}");
 let current="Todas";
 function render(cat){current=cat||current;

@@ -58,7 +58,7 @@ Array.prototype.filter=function(cb){const r=_f.call(this,cb);return this===quote
 let likes=JSON.parse(localStorage.getItem("ozlikes")||"{}");
 let current="Todas";
 function render(cat){current=cat||current;
-document.getElementById("feed").Partilharquotes.map((x,i)=>[x,i]).filter(p=>current=="Todas"||p[0][0]==current).sort(()=>Math.random()-.5).slice(0,40).map(([x,i])=>=current=="Todas"||x[0]==current?
+document.getElementById("feed").innerHTML=quotes.map((x,i)=>[x,i]).filter(p=>current=="Todas"||p[0][0]==current).sort(()=>Math.random()-.5).slice(0,40).map(([x,i])=>current=="Todas"||x[0]==current?
 '<div class="card" style="background:'+x[2]+'"><div class="cat">'+(x[0]=="Riso"?"RISO":M.toUpperCase())+'</div><div class="q">&quot;'+x[1]+'&quot;</div><div class="oz">savage oz</div></div>'+
 '<div class="actions"><button class="'+(likes[i]?"liked":"")+'" onclick="like('+i+')">&#10084; '+(likes[i]?1:0)+'</button>'+
 '<button onclick="downloadQuote('+i+')">Baixar</button><button onclick="shareQuote('+i+')">Partilhar</button></div>':"").join("")+

@@ -51,9 +51,9 @@ const F1=["A vida","O tempo","O silencio","A paciencia","A verdade","O amor","A 
 const F2=["ensina","mostra","revela","cura","fortalece","ilumina","transforma","acalma","guia","renova"];
 const F3=["quem sabe esperar.","quem ouve o coracao.","o que os olhos nao veem.","cada passo do caminho.","a alma cansada.","os dias dificeis.","quem nao desiste.","o sentido de tudo.","a nossa historia.","o amanha."];
 let n=0;
-for(const a of M1)for(const b of M2)for(const c of M3)quotes.push(["Motivacao",a+" "+b+", "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/800/1200) center/cover"]);
-for(const a of R1)for(const b of R2)for(const c of R3)quotes.push(["Riso",a+" "+b+", "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/800/1200) center/cover"]);
-for(const a of F1)for(const b of F2)for(const c of F3)quotes.push(["Reflexao",a+" "+b+" "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/800/1200) center/cover"]);
+for(const a of M1)for(const b of M2)for(const c of M3)quotes.push(["Motivacao",a+" "+b+", "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/540/810) center/cover"]);
+for(const a of R1)for(const b of R2)for(const c of R3)quotes.push(["Riso",a+" "+b+", "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/540/810) center/cover"]);
+for(const a of F1)for(const b of F2)for(const c of F3)quotes.push(["Reflexao",a+" "+b+" "+c,"url(https://picsum.photos/seed/oz"+(n++)+"/540/810) center/cover"]);
 let likes=JSON.parse(localStorage.getItem("ozlikes")||"{}");
 let current="Todas";
 function render(cat){current=cat||current;

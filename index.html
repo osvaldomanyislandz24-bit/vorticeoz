@@ -55,7 +55,7 @@ let likes=JSON.parse(localStorage.getItem("ozlikes")||"{}");
 let current="Todas";
 function render(cat){current=cat||current;
 document.getElementById("feed").innerHTML=quotes.map((x,i)=>[x,i]).filter(p=>current=="Todas"||p[0][0]==current).sort(()=>Math.random()-.5).slice(0,40).map(([x,i])=>current=="Todas"||x[0]==current?
-'<div class="card" style="background:'+x[2]+'"><div class="cat">'+(x[0]=="Riso"?"RISO":M.toUpperCase())+'</div><div class="q">&quot;'+x[1]+'&quot;</div><div class="oz">savage oz</div></div>'+
+'<div class="card" style="background:'+x[2]+'"><div class="cat">'+(x[0]=="Riso"?"RISO":x[0].toUpperCase())+'</div><div class="q">&quot;'+x[1]+'&quot;</div><div class="oz">savage oz</div></div>'+
 '<div class="actions"><button class="'+(likes[i]?"liked":"")+'" onclick="like('+i+')">&#10084; '+(likes[i]?1:0)+'</button>'+
 '<button onclick="downloadQuote('+i+')">Baixar</button><button onclick="shareQuote('+i+')">Partilhar</button></div>':"").join("")+
 '<div class="box"><h3>V&#243;rtice Oz Premium</h3><p>Quotes exclusivas e quote personalizada com teu nome.</p><a href="https://wa.me/?text=Quero%20o%20Vortice%20Oz%20Premium" target="_blank">Pedir no WhatsApp</a></div>'+
@@ -65,7 +65,7 @@ function like(i){likes[i]=!likes[i];localStorage.setItem("ozlikes",JSON.stringif
 function downloadQuote(i){let c=document.createElement("canvas");c.width=1080;c.height=1350;let x=c.getContext("2d");
 let g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,"#7c3aed");g.addColorStop(1,"#db2777");x.fillStyle=g;x.fillRect(0,0,1080,1350);
 x.fillStyle="#fff";x.textAlign="center";x.font="bold 64px Arial";
-let words=quotes[i][1].split(" "),lines=[],line="";
+let words=quotes[i][1].x(" "),lines=[],line="";
 words.forEach(w=>{if((line+" "+w).length>24){lines.push(line);line=w}else line+=" "+w});lines.push(line);
 lines.forEach((l,n)=>x.fillText(l.trim(),540,560+n*82));x.font="34px Arial";x.fillText("savage oz",540,1240);
 let a=document.createElement("a");a.download="vortice-oz.png";a.href=c.toDataURL();a.click()}

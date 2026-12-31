@@ -25,7 +25,47 @@ header{padding:22px 16px 8px;text-align:center}h1{margin:0;font-size:30px;letter
 .row button{border:0;border-radius:30px;padding:9px 16px;font-size:14px;background:rgba(255,255,255,.92);color:#111}
 </style>
 </head>
-<body>
+<div style="display:flex;gap:10px;justify-content:center;padding:6px 0 36px">
+<button onclick="anterior()" style="border:0;border-radius:30px;padding:14px 22px;font-size:15px;background:#1c2942;color:#fff">⬅ Anterior</button>
+<button onclick="seguinte()" style="border:0;border-radius:30px;padding:14px 22px;font-size:15px;background:#f5b301;color:#111;font-weight:bold">Seguinte ➡</button>
+</div>
+<script>
+let hist=[];
+function seguinte(){hist.push(document.getElementById("feed").innerHTML);render();window.scrollTo(0,0)}
+function anterior(){if(hist.length){document.getElementById("feed").innerHTML=hist.pop();window.scrollTo(0,0)}else alert("Nao ha pagina anterior.")}
+function baixarBtn(b){
+ let card=b.closest(".card");
+ let frase=card.querySelector(".q").innerText;
+ let tag=card.querySelector(".tag").innerText;
+ let url=card.style.backgroundImage.match(/url\("?(.*?)"?\)/)[1].replace("/600/800","/1080/1350");
+ let c=document.createElement("canvas");c.width=1080;c.height=1350;
+ let x=c.getContext("2d"),img=new Image();img.crossOrigin="anonymous";
+ img.onload=function(){
+  x.drawImage(img,0,0,1080,1350);
+  let g=x.createLinearGradient(0,500,0,1350);
+  g.addColorStop(0,"rgba(0,0,0,0.15)");g.addColorStop(1,"rgba(0,0,0,0.85)");
+  x.fillStyle=g;x.fillRect(0,0,1080,1350);
+  x.fillStyle="#f5b301";x.font="bold 38px Arial";x.fillText(tag,70,880);
+  x.fillStyle="#fff";x.font="bold 58px Arial";
+  let words=frase.split(" "),line="",y=960;
+  words.forEach(w=>{if((line+" "+w).length>26){x.fillText(line,70,y);y+=72;line=w}else line=line?line+" "+w:w});
+  x.fillText(line,70,y);
+  x.font="40px Arial";x.fillStyle="#dbe7f5";x.fillText("- Savage Oz",70,y+80);
+  let a=document.createElement("a");a.download="vortice-oz.png";a.href=c.toDataURL("image/png");a.click();
+ };
+ img.src=url;
+}
+function addBaixar(){
+ document.querySelectorAll(".card .row").forEach(r=>{
+  if(!r.querySelector(".dl")){
+   let b=document.createElement("button");b.className="dl";b.textContent="Baixar";
+   b.onclick=function(){baixarBtn(b)};r.appendChild(b);
+  }
+ });
+}
+new MutationObserver(addBaixar).observe(document.getElementById("feed"),{childList:true});
+addBaixar();
+</script><body>
 <header>
 <h1>VORTICE OZ</h1>
 <div class="sub">Frases para motivar, rir e pensar</div>

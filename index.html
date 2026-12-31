@@ -66,7 +66,25 @@ addBaixar();
 </script><div style="display:flex;gap:10px;justify-content:center;padding:6px 0 36px">
 <button onclick="anterior()" style="border:0;border-radius:30px;padding:14px 22px;font-size:15px;background:#1c2942;color:#fff">⬅ Anterior</button>
 <button onclick="seguinte()" style="border:0;border-radius:30px;padding:14px 22px;font-size:15px;background:#f5b301;color:#111;font-weight:bold">Seguinte ➡</button>
-</div><body>
+</div><script>
+let acentos={vortice:"vórtice",nao:"não",sao:"são",estao:"estão",entao:"então",tambem:"também",ninguem:"ninguém",alguem:"alguém",voce:"você",ate:"até",ja:"já",so:"só",fe:"fé",forca:"força",comeca:"começa",comecar:"começar",silencio:"silêncio",vitoria:"vitória",historia:"história",memoria:"memória",paciencia:"paciência",distancia:"distância",presenca:"presença",ausencia:"ausência",magoa:"mágoa",lagrima:"lágrima",lagrimas:"lágrimas",solidao:"solidão",decisao:"decisão",direcao:"direção",atencao:"atenção",intencao:"intenção",protecao:"proteção",razao:"razão",licao:"lição",dificil:"difícil",facil:"fácil",possivel:"possível",impossivel:"impossível",unico:"único",unica:"única",ultimo:"último",ultima:"última",proximo:"próximo",proxima:"próxima",serio:"sério",necessario:"necessário",atraves:"através",tras:"trás",porem:"porém",alem:"além",coracao:"coração",emocao:"emoção",ilusao:"ilusão",perdao:"perdão",orgulho:"orgulho",cabeca:"cabeça",esperanca:"esperança",confianca:"confiança",mudanca:"mudança",crianca:"criança",comeco:"começo",abencoado:"abençoado",cansaco:"cansaço",servico:"serviço",justica:"justiça",preguica:"preguiça",graca:"graça",peca:"peça",conheca:"conheça",merece:"merece",parece:"parece",esquece:"esquece",amanha:"amanhã",irmao:"irmão",mao:"mão",chao:"chão",pao:"pão",entao:"então",opiniao:"opinião",pressao:"pressão",versao:"versão",missao:"missão",paixao:"paixão",ambicao:"ambição",superacao:"superação",evolucao:"evolução",criacao:"criação",situacao:"situação",relacao:"relação",acao:"ação",reacao:"reação",posicao:"posição",condicao:"condição",tradicao:"tradição",geracao:"geração",informacao:"informação",educacao:"educação",dedicacao:"dedicação",motivacao:"motivação",inspiracao:"inspiração",concentracao:"concentração",determinacao:"determinação",disciplina:"disciplina",familia:"família",consciencia:"consciência",experiencia:"experiência",existencia:"existência",resistencia:"resistência",persistencia:"persistência",inteligencia:"inteligência",aparencia:"aparência",essencia:"essência",consequencia:"consequência",frequencia:"frequência",violencia:"violência",inocencia:"inocência",obediencia:"obediência",independencia:"independência",dependencia:"dependência",carencia:"carência",preferencia:"preferência",referencia:"referência",diferenca:"diferença",semelhanca:"semelhança",lembranca:"lembrança",seguranca:"segurança",vizinhanca:"vizinhança",lideranca:"liderança",alianca:"aliança",vinganca:"vingança",heranca:"herança",temperanca:"temperança",tolerancia:"tolerância",ignorancia:"ignorância",importancia:"importância",substancia:"substância",circunstancia:"circunstância",vigilancia:"vigilância",arrogancia:"arrogância",elegancia:"elegância",constancia:"constância",infancia:"infância",juventude:"juventude",atitude:"atitude",gratidao:"gratidão",multidao:"multidão",escuridao:"escuridão",vastidao:"vastidão",plenidao:"plenidão",retidao:"retidão",mansidao:"mansidão",prontidao:"prontidão",aptidao:"aptidão",lentidao:"lentidão",exatidao:"exatidão",dimensao:"dimensão",extensao:"extensão",compreensao:"compreensão",tensao:"tensão",ascensao:"ascensão",suspensao:"suspensão",pretensao:"pretensão",defensao:"defensão"};
+function acentuar(txt){
+ return txt.replace(/[A-Za-z]+/g,function(p){
+  let r=acentos[p.toLowerCase()];
+  if(!r)return p;
+  return p[0]===p[0].toUpperCase()?r[0].toUpperCase()+r.slice(1):r;
+ });
+}
+function corrigir(){
+ let walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+ let n;while(n=walker.nextNode()){let novo=acentuar(n.nodeValue);if(novo!==n.nodeValue)n.nodeValue=novo;}
+ document.title=acentuar(document.title);
+}
+window.addEventListener("load",function(){
+ corrigir();
+ new MutationObserver(corrigir).observe(document.getElementById("feed"),{childList:true,subtree:true});
+});
+</script><body>
 <header>
 <h1>VORTICE OZ</h1>
 <div class="sub">Frases para motivar, rir e pensar</div>

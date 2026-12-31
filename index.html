@@ -2,7 +2,9 @@
 <html lang="pt"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vortice Oz</title><!-- com.osvaldomany.vorticeoz --><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#0b1220">
-<style>
+.card{position:relative;overflow:hidden;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.95)}
+.card::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.75));z-index:0}
+.card>*{position:relative;z-index:1}<style>
 body{margin:0;background:#07070d;color:#fff;font-family:Arial,sans-serif}
 header{position:sticky;top:0;background:#07070df2;padding:16px;text-align:center;z-index:2}
 h1{margin:0;font-size:30px}.sub{color:#b9a7ff;font-size:14px;margin-top:4px}

@@ -59,21 +59,16 @@ function render(){
   return `<div class="card" style="background-image:url(https://picsum.photos/seed/oz${i}/600/800)">
   <div class="tag">${x[0].toUpperCase()}</div>
   <div class="q">"${x[1]}"</div>
-  <div class="a">- Vortice Oz</div>
+  <div class="a">- Savage Oz</div>
   <div class="row">
   <button onclick="like(${i},this)">${likes.includes(i)?"❤️":"🤍"} Gosto</button>
   <button onclick="share(${i})">Partilhar</button>
   </div></div>`}).join("")||"<p style='text-align:center'>Nenhuma frase encontrada.</p>";
 }
 function like(i,b){if(likes.includes(i)){likes=likes.filter(x=>x!=i);b.textContent="🤍 Gosto"}else{likes.push(i);b.textContent="❤️ Gosto"}localStorage.setItem("likes",JSON.stringify(likes))}
-function share(i){let t='"'+quotes[i][1]+'" - Vortice Oz';if(navigator.share)navigator.share({text:t});else{navigator.clipboard.writeText(t);alert("Frase copiada!")}}
+function share(i){let t='"'+quotes[i][1]+'" - Savage Oz';if(navigator.share)navigator.share({text:t});else{navigator.clipboard.writeText(t);alert("Frase copiada!")}}
 render();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 </script>
 </body>
-</html>savage oz",540,1240);
-let a=document.createElement("a");a.download="vortice-oz.png";a.href=c.toDataURL();a.click()}
-async function shareQuote(i){let t='"'+quotes[i][1]+'" - Vortice Oz by Savage Oz\nhttps://vorticeoz.tiiny.site';
-if(navigator.share)await navigator.share({title:"Vortice Oz",text:t});else{await navigator.clipboard.writeText(t);alert("Quote copiada!")}}
-render();
-</script></body></html>
+</html>Osvaldo Many dy></html>

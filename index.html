@@ -25,10 +25,6 @@ header{padding:22px 16px 8px;text-align:center}h1{margin:0;font-size:30px;letter
 .row button{border:0;border-radius:30px;padding:9px 16px;font-size:14px;background:rgba(255,255,255,.92);color:#111}
 </style>
 </head>
-<div style="display:flex;gap:10px;justify-content:center;padding:6px 0 36px">
-<button onclick="anterior()" style="border:0;border-radius:30px;padding:14px 22px;font-size:15px;background:#1c2942;color:#fff">⬅ Anterior</button>
-<button onclick="seguinte()" style="border:0;border-radius:30px;padding:14px 22px;font-size:15px;background:#f5b301;color:#111;font-weight:bold">Seguinte ➡</button>
-</div>
 <script>
 let hist=[];
 function seguinte(){hist.push(document.getElementById("feed").innerHTML);render();window.scrollTo(0,0)}
@@ -63,9 +59,14 @@ function addBaixar(){
   }
  });
 }
+window.addEventListener("load",function(){
 new MutationObserver(addBaixar).observe(document.getElementById("feed"),{childList:true});
 addBaixar();
-</script><body>
+});
+</script><div style="display:flex;gap:10px;justify-content:center;padding:6px 0 36px">
+<button onclick="anterior()" style="border:0;border-radius:30px;padding:14px 22px;font-size:15px;background:#1c2942;color:#fff">⬅ Anterior</button>
+<button onclick="seguinte()" style="border:0;border-radius:30px;padding:14px 22px;font-size:15px;background:#f5b301;color:#111;font-weight:bold">Seguinte ➡</button>
+</div><body>
 <header>
 <h1>VORTICE OZ</h1>
 <div class="sub">Frases para motivar, rir e pensar</div>
